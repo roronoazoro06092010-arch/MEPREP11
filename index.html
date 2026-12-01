@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="1XSsszDAeAg1CjClNvBuuXH1H99CbXyL4M0eyw0ZIAU" />
+  <meta name="google-site-verification" content="obsCtmTisIiRy2PPfskTr3rKvcWib99w_j6KJqPbt2c" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ME-Prep 11 · Class 11 NEET Study &amp; Prep Hub</title>
@@ -120,8 +121,13 @@
       50% { transform: translateY(-9px) rotate(2deg); }
     }
     .gemini-float { animation: geminiFloat 3.2s ease-in-out infinite; }
-    .formula-blurred { filter: blur(6px); -webkit-filter: blur(6px); user-select: none; cursor: pointer; }
+        .formula-blurred { filter: blur(6px); -webkit-filter: blur(6px); user-select: none; cursor: pointer; }
     .formula-blurred:hover { filter: blur(3px); -webkit-filter: blur(3px); }
+    .fc-3d-scene { perspective: 1400px; }
+    .fc-3d-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.22,.68,0,1.2); cursor: pointer; }
+    .fc-3d-card.is-flipped { transform: rotateY(180deg); }
+    .fc-3d-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .fc-3d-back { transform: rotateY(180deg); }
     body.dark-mode .text-slate-900,
     body.dark-mode .text-slate-800 {
       color: #ffffff !important;
@@ -407,7 +413,6 @@
           <button type="button" data-page="home" class="nav-tab-btn px-3 py-2 text-xs font-semibold rounded-lg text-left whitespace-nowrap bg-slate-900 text-white">Home</button>
           <button type="button" data-page="howtouse" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-yellow-50 text-yellow-950 border border-yellow-300 hover:bg-yellow-100">How to Use</button>
           <button type="button" data-page="graphs" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-yellow-50 text-yellow-950 border border-yellow-300 hover:bg-yellow-100">Performance Reports</button>
-          <button type="button" data-page="schedule" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">Daily Schedule</button>
           <button type="button" data-page="customsched" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">Custom Schedule</button>
           <button type="button" data-page="calendar" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">Exam Calendar</button>
           <button type="button" data-page="confidence" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">Chapter Confidence</button>
@@ -418,12 +423,13 @@
           <button type="button" data-page="recall" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">Quick Recall</button>
           <button type="button" data-page="flashcards" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-yellow-50 text-yellow-950 border border-yellow-300 hover:bg-yellow-100">Flashcards &amp; Formulas</button>
           <button type="button" data-page="pyq" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">15-Yr PYQ Analysis</button>
-          <button type="button" data-page="ncert" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-sky-50 text-sky-950 border border-sky-200 hover:bg-sky-100">📚 NCERT PDFs (2026/19)</button>
-          <button type="button" data-page="diagrams" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-emerald-50 text-emerald-950 border border-emerald-200 hover:bg-emerald-100">🔬 NCERT Diagrams</button>
-          <button type="button" data-page="pastpapers" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100">📜 Past NEET Papers (2010–26)</button>
+          <button type="button" data-page="ncert" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-sky-50 text-sky-950 border border-sky-200 hover:bg-sky-100">NCERT PDFs (2026/19)</button>
+          <button type="button" data-page="diagrams" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-emerald-50 text-emerald-950 border border-emerald-200 hover:bg-emerald-100">NCERT Diagrams</button>
+          <button type="button" data-page="vault" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100">Study Material Vault</button>
+          <button type="button" data-page="pastpapers" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100">Past NEET Papers (2010–26)</button>
           <button type="button" data-page="video" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap text-slate-700 hover:bg-slate-100">Video Hub</button>
           <button type="button" data-page="pyqtest" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-emerald-50 text-emerald-950 border border-emerald-200 hover:bg-emerald-100">PYQ Test Generator</button>
-          <button type="button" data-page="chatbot" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-purple-50 text-purple-950 border border-purple-200 hover:bg-purple-100">✨ AI Doubt Solver</button>
+          <button type="button" data-page="chatbot" class="nav-tab-btn px-3 py-2 text-xs font-medium rounded-lg text-left whitespace-nowrap bg-purple-50 text-purple-950 border border-purple-200 hover:bg-purple-100">AI Doubt Solver</button>
         </nav>
         <!-- Sidebar Study Timer & Next Test Countdown -->
         <div class="hidden lg:block mt-5 pt-4 border-t border-slate-100">
@@ -513,8 +519,11 @@
           <div class="text-xs sm:text-sm font-bold text-slate-900">⚡ 15-Min Weak-Spot Sprint</div>
           <div id="weak-sprint-sub" class="text-[11px] text-slate-600">Auto-targets your lowest-confidence chapters (&lt;50%) and unfixed mistakes.</div>
         </div>
-        <button id="btn-weak-sprint" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 shrink-0">⚡ Start 10-Q Sprint &rarr;</button>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button id="btn-home-ai-focus" type="button" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-purple-100 text-purple-950 border border-purple-300 hover:bg-purple-200">✨ AI Daily Focus</button>
+          <button id="btn-weak-sprint" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 shrink-0">⚡ Start 10-Q Sprint &rarr;</button></div>
       </div>
+      <div id="home-ai-focus-box" class="hidden mt-2 p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
 
     <!-- TODAY AUTO-FOCUS CARD -->
     <section id="today-focus-card" class="mt-5 bg-white rounded-xl border-2 border-yellow-300 p-4 sm:p-5 shadow-sm"></section>
@@ -668,6 +677,11 @@
     <div data-page-panel="confidence" class="hidden">
     <!-- ALL CLASS 11 CHAPTERS CONFIDENCE SECTION -->
     <section class="mt-8 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="mb-4 p-3 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-purple-950 font-medium">Let Gemini prioritize your &lt;50% confidence chapters by NEET weightage.</div>
+          <button id="btn-conf-ai-triage" type="button" class="px-3 py-1.5 font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700 shrink-0">✨ AI Weak-Chapter Triage</button>
+        </div>
+        <div id="conf-ai-box" class="hidden mb-4 p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h2 class="text-lg font-bold text-slate-900">All Class 11 Chapter Confidence (45 Chapters)</h2>
@@ -712,6 +726,19 @@
           </div>
           <div id="calc-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
           <div id="calc-summary-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100 text-xs"></div>
+        </div>
+
+        <!-- Study Time vs. Test Results (Study-ROI Analytics) -->
+        <div id="study-roi-card" class="bg-white rounded-xl border border-emerald-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">⏱️ Study Time vs. Test Results (Study-ROI Report)</h3>
+              <p class="text-xs text-slate-500">Compares your actual logged From &rarr; To study hours in Daily Schedule against your Test &amp; PYQ accuracy.</p>
+            </div>
+            <button id="btn-roi-ai-diag" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700">✨ AI Study-ROI Diagnosis</button>
+          </div>
+          <div id="study-roi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+          <div id="study-roi-ai-box" class="hidden p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
         </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
@@ -926,6 +953,11 @@
     <div data-page-panel="module" class="hidden">
     <!-- MODULE QUESTION PRACTICE LOGGER -->
     <section id="module-logger-section" class="mt-8 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="mb-4 p-3 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-purple-950 font-medium">Analyze your module accuracy &amp; min/Q across Physics, Chemistry, Botany &amp; Zoology.</div>
+          <button id="btn-mod-ai-coach" type="button" class="px-3 py-1.5 font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700 shrink-0">✨ AI Speed &amp; Accuracy Coach</button>
+        </div>
+        <div id="mod-ai-box" class="hidden mb-4 p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
         <div>
           <div class="flex items-center gap-2">
@@ -1047,6 +1079,15 @@
       <!-- To Be Done / Pending Hub (shown when TBD tab active, or summary strip) -->
       <div id="tbd-hub" class="hidden bg-white rounded-xl border border-yellow-300 p-4 sm:p-5 shadow-sm mb-4"></div>
 
+      <!-- Unified Custom Schedule Notice + AI Rebalance -->
+      <div id="sched-unified-bar" class="mb-3 p-3 rounded-xl bg-yellow-50 border border-yellow-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div><strong>Unified Daily Schedule:</strong> Powered by your <strong>Custom Schedule</strong> rules. Add/remove slots, edit times, and log actual <em>From → To</em> study times below.</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="if(typeof switchPage==='function') switchPage('customsched')" class="px-2.5 py-1 font-bold rounded-lg bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">⚙ Edit Schedule Rules</button>
+          <button id="btn-sched-ai-rebalance" type="button" class="px-2.5 py-1 font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700">✨ AI Rebalance Backlog</button>
+        </div>
+      </div>
+      <div id="sched-ai-box" class="hidden mb-3 p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
       <!-- Daily Cards for Active Cycle -->
       <div id="days-container" class="space-y-3"></div>
     </section>
@@ -1075,7 +1116,7 @@
                 “Hey Eshan! We're Mohammed Eshan &amp; Gemini, and this page explains every single tool in ME-Prep 11—plus you can ask our built-in Help Bot below whenever you get stuck!”
               </div>
               <div class="flex flex-wrap gap-2 pt-1">
-                <button type="button" data-jump-page="schedule" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">Daily Schedule &rarr;</button>
+                <button type="button" data-jump-page="customsched" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">Daily Schedule &rarr;</button>
                 <button type="button" data-jump-page="pyqtest" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">PYQ Test Generator &rarr;</button>
                 <button type="button" data-jump-page="diagrams" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-sky-600 text-white hover:bg-sky-700">NCERT Diagrams &rarr;</button>
                 <button type="button" onclick="document.getElementById('btn-gemini-open').click()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-purple-100 text-purple-950 border border-purple-300 hover:bg-purple-200">✨ Setup Gemini Key</button>
@@ -1283,6 +1324,48 @@
     <!-- QUICK RECALL FLASHCARDS PAGE (1000+ CARDS) -->
     <div data-page-panel="recall" class="hidden">
       <section class="mt-4 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <!-- AI Unlimited Quick Recall Generator (with Notes PDF & Full-Screen Flip) -->
+        <div class="mb-5 rounded-xl border border-purple-200 bg-gradient-to-r from-purple-50 via-white to-yellow-50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold text-slate-900">✨ AI Quick Recall Generator (Unlimited + Saved + Full-Screen)</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-200">Gemini AI</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">Pick any Subject, Chapter &amp; Topic (or attach your Notes PDF), choose any card count, save sets, and study in full-screen flip mode.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Subject</label>
+              <select id="rc-ai-subj" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-semibold">
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Botany">Botany</option>
+                <option value="Zoology">Zoology</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Chapter (All 45)</label>
+              <select id="rc-ai-chap" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-medium"></select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Topic</label>
+              <input id="rc-ai-topic" type="text" placeholder="e.g., Bohr Model, Enzymes..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Count</label>
+              <input id="rc-ai-count" type="number" min="1" max="50" value="10" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-mono font-bold text-center" />
+            </div>
+            <div class="sm:col-span-2 flex gap-1">
+              <input id="rc-pdf-input" type="file" accept="application/pdf" class="hidden" />
+              <button id="rc-pdf-btn" type="button" title="Attach Notes PDF" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-sky-50 text-sky-950 border border-sky-200 hover:bg-sky-100">📄 PDF</button>
+              <button id="rc-ai-gen-btn" type="button" class="flex-1 px-3 py-1.5 text-xs font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700">✨ Go</button>
+            </div>
+          </div>
+          <div id="rc-ai-saved-list" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
           <div>
             <div class="flex items-center gap-2">
@@ -1404,8 +1487,11 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <input id="fc-custom-note" type="text" placeholder="Optional extra instruction (e.g., focus on numericals, exceptions, or specific mistakes)..." class="flex-1 min-w-[220px] px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="fc-custom-note" type="text" placeholder="Optional extra instruction (e.g., focus on numericals, exceptions, or specific mistakes)..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+            <input id="fc-pdf-input" type="file" accept="application/pdf" class="hidden" />
+            <button id="fc-pdf-btn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg bg-sky-50 text-sky-950 border border-sky-200 hover:bg-sky-100 shrink-0">📄 Attach Notes PDF</button>
+            <span id="fc-pdf-badge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-950"></span>
             <button id="fc-generate-btn" type="button" class="px-5 py-2 text-xs font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700 shadow-sm shrink-0">
               ✨ Generate Flashcard Deck
             </button>
@@ -1437,6 +1523,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
               <button id="fc-due-toggle" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100">📅 Due Today</button>
+              <button id="fc-fullscreen-btn" type="button" class="hidden px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">⛶ Full-Screen Flip</button>
               <button id="fc-viva-btn" type="button" class="hidden px-2.5 py-1 text-xs font-semibold rounded-lg bg-purple-100 text-purple-950 border border-purple-200 hover:bg-purple-200">🔊 Oral Viva</button>
               <button id="fc-reveal-all-btn" type="button" class="hidden px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50">Reveal / Hide All</button>
             </div>
@@ -1480,7 +1567,11 @@
               <input id="bw-topic" type="text" placeholder="e.g., Rotational Inertia, Gibbs..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
             </div>
             <div class="sm:col-span-2">
-              <button id="bw-ai-add-btn" type="button" class="w-full px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">✨ +6 AI Formulas</button>
+              <div class="flex gap-1">
+                <input id="bw-pdf-input" type="file" accept="application/pdf" class="hidden" />
+                <button id="bw-pdf-btn" type="button" title="Attach Notes PDF" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-sky-300 text-sky-900 hover:bg-sky-50 shrink-0">📄 PDF</button>
+                <button id="bw-ai-add-btn" type="button" class="flex-1 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">✨ +6 AI Formulas</button>
+              </div>
             </div>
           </div>
 
@@ -1512,6 +1603,11 @@
         </div>
 
         <div data-pyq-panel="1"><section class="ana-sec">
+        <div class="mb-4 p-3 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-purple-950 font-medium">Ask Gemini which Class 11 chapters carry the highest ROI based on 15-year trends.</div>
+          <button id="btn-pyq-ai-predict" type="button" class="px-3 py-1.5 font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700 shrink-0">✨ AI High-Yield Predictor</button>
+        </div>
+        <div id="pyq-ai-box" class="hidden mb-4 p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
       <div class="ana-head">
         <h2>1. Weightage, Pareto (80/20) &amp; Evergreen vs. Dead Matrix</h2>
         <span class="imp-pill">15-Year &amp; 2020–2026 Synthesis</span>
@@ -3765,16 +3861,19 @@
         </div>
 
         <!-- Embedded Player + Resume Controls + Timestamped Doubts -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div id="vh-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div id="vh-player-col" class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div id="vh-now-meta" class="text-[11px] font-semibold text-slate-500">Select a lecture</div>
                 <h3 id="vh-now-title" class="text-sm font-bold text-slate-900">—</h3>
               </div>
-              <a id="vh-yt-fallback" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 whitespace-nowrap">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="vh-theater-btn" type="button" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-700 whitespace-nowrap">⛶ Theater Mode</button>
+                              <a id="vh-yt-fallback" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 whitespace-nowrap">
                 Watch on YouTube &nearr;
               </a>
+              </div>
             </div>
 
             <div class="relative w-full overflow-hidden rounded-xl bg-slate-900 aspect-video">
@@ -3813,7 +3912,7 @@
           </div>
 
           <!-- Lecture List + Custom Video Adder -->
-          <div class="lg:col-span-5 space-y-4">
+          <div id="vh-list-col" class="lg:col-span-5 space-y-4">
             <!-- + Add Video Form -->
             <form id="vh-add-form" class="bg-white rounded-xl border border-yellow-300 bg-yellow-50/40 p-4 shadow-sm space-y-2.5">
               <div class="text-xs font-bold uppercase tracking-wider text-yellow-950">+ Add Custom Lecture</div>
@@ -3928,6 +4027,9 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
               <div class="text-xs text-slate-500">Answers lock on submit · Hints unlock if you take too long · Bio 30s / Phy-Chem 60s in Speed Mode.</div>
               <div class="flex flex-wrap gap-2">
+                <input id="pt-pdf-input" type="file" accept="application/pdf" class="hidden" />
+                <button id="pt-pdf-btn" type="button" class="px-3 py-2.5 text-xs font-semibold rounded-lg bg-sky-50 text-sky-950 border border-sky-200 hover:bg-sky-100">📄 Attach Notes PDF</button>
+                <span id="pt-pdf-badge" class="hidden self-center text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-950"></span>
                 <button id="pt-ai-start-btn" type="button" class="px-4 py-2.5 text-xs font-bold rounded-lg bg-purple-100 text-purple-950 border border-purple-300 hover:bg-purple-200 shadow-sm">
                   ✨ AI Generate &amp; Start
                 </button>
@@ -4325,6 +4427,11 @@
     <!-- EXAM & HOLIDAY CALENDAR PAGE -->
     <div data-page-panel="calendar" class="hidden">
       <section class="mt-4 space-y-5">
+        <div class="mb-4 p-3 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-purple-950 font-medium">Build a focused countdown plan to your next locked exam date.</div>
+          <button id="btn-cal-ai-sprint" type="button" class="px-3 py-1.5 font-bold rounded-lg bg-purple-600 text-white hover:bg-purple-700 shrink-0">✨ AI Countdown Sprint</button>
+        </div>
+        <div id="cal-ai-box" class="hidden mb-4 p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
             <div>
@@ -4437,6 +4544,65 @@
         </div>
       </section>
     </div><!-- end diagrams -->
+
+    <!-- STUDY MATERIAL VAULT (UPLOAD & ORGANIZE OWN PDFs BY SUBJECT -> CHAPTER) -->
+    <div data-page-panel="vault" class="hidden">
+      <section class="mt-4 space-y-5">
+        <div class="bg-white rounded-xl border border-amber-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">📁 Study Material Vault (Your PDFs &amp; Notes)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Upload your own PDFs with custom names organized by Subject &amp; Chapter—stored locally in your browser (IndexedDB) so they open anytime.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="vault-ai-org-btn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-purple-100 text-purple-950 border border-purple-200 hover:bg-purple-200">✨ AI Study Plan from Vault</button>
+              <span id="vault-count-badge" class="text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 px-3 py-1 rounded-full">0 Files</span>
+            </div>
+          </div>
+
+          <div id="vault-ai-box" class="hidden p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-slate-800 whitespace-pre-wrap"></div>
+
+          <!-- Upload Form -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end bg-amber-50/50 border border-amber-200 rounded-xl p-3.5">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Subject</label>
+              <select id="vault-subj" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-semibold">
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Botany">Botany</option>
+                <option value="Zoology">Zoology</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Chapter</label>
+              <select id="vault-chap" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-medium"></select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Custom Material Name</label>
+              <input id="vault-name" type="text" placeholder="e.g., Allen Module Ch 4, Short Notes..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <input id="vault-file-input" type="file" accept="application/pdf" class="hidden" />
+              <button id="vault-upload-btn" type="button" class="w-full px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ Save PDF to Vault</button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap gap-2 items-center">
+            <select id="vault-filter-subj" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-semibold">
+              <option value="all">All Subjects</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Botany">Botany</option>
+              <option value="Zoology">Zoology</option>
+            </select>
+            <input id="vault-search" type="text" placeholder="Search material name or chapter..." class="flex-1 min-w-[180px] px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
+          </div>
+
+          <div id="vault-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+    </div><!-- end vault -->
 
     <!-- PAST NEET PAPERS VAULT (2010 TO TODAY) -->
     <div data-page-panel="pastpapers" class="hidden">
@@ -4800,6 +4966,8 @@
         'Chemical Coordination & Integration'
       ]
     };
+    window.SUBJECT_CHAPTERS = ALL_CHAPTERS_BY_SUBJECT;
+
 
     // 9 Official Test Cycles (Nov 29, 2026 - Mar 28, 2027), NRTs excluded
     const CYCLES = [
@@ -5742,7 +5910,7 @@
       if (btn) btn.textContent = `To Be Done / Pending (${items.length})`;
 
       const hub = document.getElementById('tbd-hub');
-      const daysCont = document.getElementById('days-container');
+      const daysCont = document.getElementById('cs-days-container') || document.getElementById('days-container');
       if (state.dayFilter !== 'tbd') {
         hub.classList.add('hidden');
         daysCont.classList.remove('hidden');
@@ -8976,7 +9144,7 @@ ${d.aiExp.replace(/</g, '&lt;')}</div>` : ''}
       btn.textContent = '✨ Generating...';
       try {
         const prompt = `Generate ${n} NEET UG Class 11 MCQ questions as a strict JSON array. Subjects: ${subjs}. Chapters: ${chaps}. Topics: ${topics}. Difficulty: ${ptConfig.diff}. Each item must be: {"s":"Physics|Chemistry|Biology","c":"Chapter name","t":"Topic","y":"NEET AI","d":"Easy|Medium|Hard","q":"Question text","opts":["A","B","C","D"],"ans":0,"h":"Short hint","exp":"Brief 1-sentence explanation"}. Output ONLY valid JSON array, no markdown.`;
-        const raw = await callGeminiAPI(prompt, undefined, true);
+        const raw = await callGeminiAPI(prompt + (window._ptPdfPart ? " Base questions directly on the attached Notes PDF." : ""), undefined, !window._ptPdfPart, window._ptPdfPart || null);
         const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
         const arr = JSON.parse(cleaned);
         if (!Array.isArray(arr) || !arr.length) throw new Error('Empty AI list');
@@ -9289,8 +9457,11 @@ ${d.aiExp.replace(/</g, '&lt;')}</div>` : ''}
       customSchedState.necessities = document.getElementById('cs-necessities').value.trim();
       saveCustomSched();
       renderCustomScheduleAll();
+      if (typeof window.renderUnifiedDailySchedule === 'function') window.renderUnifiedDailySchedule();
       renderCalendar();
-      showToast('Custom schedule updated!');
+      if (typeof window.renderUnifiedDailySchedule === 'function') window.renderUnifiedDailySchedule();
+      if (typeof switchPage === 'function') switchPage('customsched');
+      showToast('Custom schedule synced to Daily Schedule!');
     });
 
     document.getElementById('cs-add-holiday').addEventListener('click', () => {
@@ -9657,7 +9828,7 @@ Note: ${m.note || m.desc || m.chap}`);
       try {
         const sample = mistakes.slice(0, 14).map(m => `${m.subj} (${m.chap}${m.topic ? ' - ' + m.topic : ''}): ${m.note || m.desc || ''}`).join(' | ');
         const prompt = `Analyze recurring error patterns (sign errors, NCERT line swaps, formula traps, unit mistakes) in these student mistakes and create a targeted 10-MCQ NEET Class 11 drill as a strict JSON array: [{"s":"Physics|Chemistry|Biology","c":"Chapter","t":"Topic","y":"Mistake Drill","d":"Medium","q":"Question","opts":["A","B","C","D"],"ans":0,"h":"Hint","exp":"Brief explanation"}]. Mistakes: ${sample}. Output ONLY valid JSON array of 10 items.`;
-        const raw = await callGeminiAPI(prompt);
+        const raw = await callGeminiAPI(prompt + (window._fcPdfPart ? " Base the flashcards strictly on the attached notes PDF." : ""), undefined, false, window._fcPdfPart || null);
         const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
         const arr = JSON.parse(cleaned);
         if (!Array.isArray(arr) || !arr.length) throw new Error('Invalid quiz JSON');
@@ -9827,6 +9998,8 @@ ${items}`);
       revBtn.classList.remove('hidden');
       const vivaBtn = document.getElementById('fc-viva-btn');
       if (vivaBtn) vivaBtn.classList.remove('hidden');
+      const fsBtn = document.getElementById('fc-fullscreen-btn');
+      if (fsBtn) fsBtn.classList.remove('hidden');
       const nowMs = Date.now();
       const dueOnly = window._fcDueOnly === true;
       const cardsToRender = deck.cards.map((c, idx) => ({ c, idx })).filter(({ c }) => !dueOnly || !c.nextDue || c.nextDue <= nowMs);
@@ -9936,6 +10109,7 @@ ${items}`);
         saveFcDecks();
         renderFcTree();
         renderFcDeckViewer();
+        if (typeof window.openFullscreenCards === 'function') window.openFullscreenCards(deck.cards, `${deck.chap} · ${deck.topic}`, deck.subj, deck.id, 'fc');
         showToast(`Saved "${topic}" (${deck.cards.length} cards) under ${chap}!`);
       } catch (err) {
         if (err.message !== 'NO_KEY') showToast(`Flashcard error: ${err.message}`);
@@ -10031,7 +10205,8 @@ ${items}`);
       applyNickname();
 
       // Load Mascot Images
-      const MASCOT_SRC = "data:image/jpeg;base64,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";
+      const MASCOT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAGEAQQDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAgEBQcJAQMGAv/EAEgQAAEDAwEFBQUFBQUGBgMAAAEAAgMEBREGBxIhMUEIE1FhcRQiMoGRQlKhscEVI4KS0RYzQ2KiFyQ0U3LCJXODk6Pww+Hx/8QAGgEBAQADAQEAAAAAAAAAAAAAAAECBAUDBv/EACcRAQACAgIBAgUFAAAAAAAAAAABAgMRBBIhMUFhcYGRoQUTMrHR/9oADAMBAAIRAxEAPwCZaIEQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERARdNXVU9DRTVlXK2GngY6SSRxwGNAySfko+627TtqsjKii05Zzc7hnciL5Pda48g5oHE4ycB3AcyDwQSI4BYK2hdo6waTt74rJQvut2kkeynhe7cjc1ryzfJGTgua7A4EgZOARmO1x7RG2Kor/aIL42i3CHmGKliLGDoHAtP9Vii7Vldd7tNcquSNk00hf3cbS1jCckhoycDJPDzQTp2W7fLJre8N0xd6iKj1E9pdFC2B0Uc2BlzWEvflwHHBIJAPDgs2LUpSVN4luFNFamVAuDJQKWOlaXTGXPulu7xJzjGFtU0xVVlZpO1zXKSN9x9mjbWd24FragNAlbkcODw4eoQXdERAREQEREBERAREQEREBERARAiAiIgIiICIiAiIgIiICIvl72xsc97g1rRkk8gEEa+0FtOrrHT33SL2OjjqooGRe7gPiLXF7s9d55YzyDXeKhu+7uglAjDh78ru++2/fPMn04LK23rVr9oW0uSO11pq6WCT2OhgjPxccZHmTk+WR15XLRmjdP1OmqatuFopqqonYDmZm/uN6NGeS1s+euGNy2+NxrciZis6YRjvdXBnuppGvkcXyOLviJ8fFd7auBsUglhdPVSD927eLWsz1PipFQaL0pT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";
+      window.ESHAN_MASCOT_SRC = MASCOT_SRC;
       const GEMINI_SRC = "data:image/jpeg;base64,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";
       const hwImg = document.getElementById('howtouse-mascot-img');
       const bdImg = document.getElementById('mascot-buddy-img');
@@ -10675,9 +10850,16 @@ ${items}`);
         if (!cEl) return;
         const all = DEFAULT_BLUR_ITEMS.concat(customBlurItems);
         const chaps = [...new Set(all.filter(x => s === 'all' || x.s === s).map(x => x.c))];
-        const subChaps = (s !== 'all' && typeof SUBJECT_CHAPTERS !== 'undefined' && SUBJECT_CHAPTERS[s]) ? SUBJECT_CHAPTERS[s] : [];
-        const merged = [...new Set([...chaps, ...subChaps])];
-        cEl.innerHTML = '<option value="all">All Chapters</option>' + merged.map(c => `<option value="${c}">${c}</option>`).join('');
+        let subChaps = [];
+        if (typeof ALL_CHAPTERS_BY_SUBJECT !== 'undefined') {
+          if (s === 'all') {
+            Object.values(ALL_CHAPTERS_BY_SUBJECT).forEach(arr => { subChaps = subChaps.concat(arr); });
+          } else {
+            subChaps = ALL_CHAPTERS_BY_SUBJECT[s] || [];
+          }
+        }
+        const merged = [...new Set([...subChaps, ...chaps])];
+        cEl.innerHTML = '<option value="all">All Chapters (' + merged.length + ')</option>' + merged.map(c => `<option value="${c}">${c}</option>`).join('');
       }
 
       function renderBlurWall() {
@@ -10746,8 +10928,8 @@ ${items}`);
         const btn = document.getElementById('bw-ai-add-btn');
         btn.disabled = true; btn.textContent = '✨ Generating...';
         try {
-          const prompt = `Generate 6 crisp NEET Class 11 formulas, named reactions, exceptions, or pathways for Subject="${s}", Chapter="${c}", Topic="${t}". Return ONLY a strict JSON array: [{"s":"${s}","c":"${c}","t":"${t}","title":"Formula/Rule name","a":"Exact formula / equation / NCERT exception"}].`;
-          const raw = await callGeminiAPI(prompt);
+          const prompt = `Generate 6 crisp NEET Class 11 formulas, named reactions, exceptions, or pathways for Subject="${s}", Chapter="${c}", Topic="${t}".${window._bwPdfPart ? ' Extract them directly from the attached Notes PDF.' : ''} Return ONLY a strict JSON array: [{"s":"${s}","c":"${c}","t":"${t}","title":"Formula/Rule name","a":"Exact formula / equation / NCERT exception"}].`;
+          const raw = await callGeminiAPI(prompt, undefined, false, window._bwPdfPart || null);
           const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
           const arr = JSON.parse(cleaned);
           if (!Array.isArray(arr) || !arr.length) throw new Error('Invalid JSON');
@@ -11400,6 +11582,749 @@ ${items}`);
       });
       document.getElementById('hw-chat-clear').addEventListener('click', () => { hwHist = []; renderHwChat(); });
       renderHwChat();
+    })();
+  </script>
+  <!-- FULL-SCREEN 3D FLIP FLASHCARD & QUICK-RECALL MODAL -->
+  <div id="fs-card-modal" class="hidden fixed inset-0 z-[110] bg-slate-950/95 backdrop-blur-md flex flex-col p-3 sm:p-6">
+    <div class="max-w-3xl w-full mx-auto flex items-center justify-between gap-3 text-white pb-3">
+      <div class="min-w-0">
+        <div id="fs-card-meta" class="text-[11px] font-bold text-purple-300 uppercase tracking-wider truncate">Flashcards</div>
+        <h3 id="fs-card-title" class="text-sm sm:text-base font-extrabold truncate">Deck Title</h3>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="fs-card-counter" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-mono font-bold">1 / 5</span>
+        <button id="fs-card-close" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-3xl w-full mx-auto flex items-center justify-center py-2 min-h-[340px]">
+      <div class="fc-3d-scene w-full h-[380px] sm:h-[430px]">
+        <div id="fs-card-3d" class="fc-3d-card">
+          <!-- FRONT (Eshan asks the question) -->
+          <div class="fc-3d-face rounded-3xl bg-white border-2 border-purple-300 shadow-2xl p-5 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-950 text-[11px] font-bold">QUESTION · TAP TO FLIP</span>
+              <button id="fs-front-speak" type="button" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">🔊 Read</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 my-auto py-3">
+              <div class="shrink-0 flex flex-col items-center">
+                <img id="fs-mascot-front" alt="Eshan Mascot" class="h-36 sm:h-44 w-auto object-contain rounded-xl" />
+                <span class="text-[10px] font-bold text-slate-500 mt-1">🤵 Eshan asks:</span>
+              </div>
+              <div id="fs-card-q" class="flex-1 text-base sm:text-xl font-extrabold text-slate-900 leading-snug text-center sm:text-left overflow-y-auto max-h-56"></div>
+            </div>
+            <div class="text-center text-[11px] font-semibold text-slate-400">Click anywhere on card or press Space to flip &rarr;</div>
+          </div>
+
+          <!-- BACK (Eshan reveals the answer) -->
+          <div class="fc-3d-face fc-3d-back rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-yellow-50 border-2 border-emerald-400 shadow-2xl p-5 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[11px] font-bold">ANSWER REVEALED</span>
+              <button id="fs-back-speak" type="button" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 hover:bg-emerald-100 text-emerald-950 text-xs font-bold">🔊 Read</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 my-auto py-3">
+              <div class="shrink-0 flex flex-col items-center">
+                <img id="fs-mascot-back" alt="Eshan Mascot" class="h-32 sm:h-40 w-auto object-contain rounded-xl" />
+                <span class="text-[10px] font-bold text-emerald-700 mt-1">✨ Locked in!</span>
+              </div>
+              <div id="fs-card-a" class="flex-1 text-sm sm:text-lg font-bold text-slate-900 leading-relaxed text-center sm:text-left overflow-y-auto max-h-56 whitespace-pre-wrap"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2" onclick="event.stopPropagation()">
+              <button id="fs-srs-gotit" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">✓ Got It (+10 XP)</button>
+              <button id="fs-srs-reset" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold hover:bg-amber-200">↻ Review Again Tomorrow</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto flex items-center justify-between gap-3 pt-3">
+      <button id="fs-prev-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold">&larr; Previous</button>
+      <button id="fs-flip-btn" type="button" class="px-5 py-2.5 rounded-xl bg-yellow-300 text-yellow-950 text-xs sm:text-sm font-extrabold hover:bg-yellow-400">🔄 Flip Card</button>
+      <button id="fs-next-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold">Next &rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      let fsState = { cards: [], idx: 0, title: '', meta: '', deckId: null, kind: 'fc' };
+      const modal = document.getElementById('fs-card-modal');
+      const card3d = document.getElementById('fs-card-3d');
+
+      function renderFsCard() {
+        if (!fsState.cards.length) return;
+        const c = fsState.cards[fsState.idx];
+        card3d.classList.remove('is-flipped');
+        document.getElementById('fs-card-meta').textContent = fsState.meta;
+        document.getElementById('fs-card-title').textContent = fsState.title;
+        document.getElementById('fs-card-counter').textContent = `${fsState.idx + 1} / ${fsState.cards.length}`;
+        document.getElementById('fs-card-q').textContent = c.q || '';
+        document.getElementById('fs-card-a').textContent = c.a || '';
+        const mf = document.getElementById('fs-mascot-front');
+        const mb = document.getElementById('fs-mascot-back');
+        if (mf && window.ESHAN_MASCOT_SRC) mf.src = window.ESHAN_MASCOT_SRC;
+        if (mb && window.ESHAN_MASCOT_SRC) mb.src = window.ESHAN_MASCOT_SRC;
+      }
+
+      window.openFullscreenCards = function(cards, title, meta, deckId, kind) {
+        if (!cards || !cards.length) return;
+        fsState = { cards, idx: 0, title: title || 'Study Deck', meta: meta || 'ME-Prep 11', deckId: deckId || null, kind: kind || 'fc' };
+        renderFsCard();
+        modal.classList.remove('hidden');
+      };
+
+      card3d.addEventListener('click', () => card3d.classList.toggle('is-flipped'));
+      document.getElementById('fs-flip-btn').addEventListener('click', () => card3d.classList.toggle('is-flipped'));
+      document.getElementById('fs-prev-btn').addEventListener('click', () => {
+        fsState.idx = (fsState.idx - 1 + fsState.cards.length) % fsState.cards.length;
+        renderFsCard();
+      });
+      document.getElementById('fs-next-btn').addEventListener('click', () => {
+        fsState.idx = (fsState.idx + 1) % fsState.cards.length;
+        renderFsCard();
+      });
+      document.getElementById('fs-card-close').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('fs-front-speak').addEventListener('click', () => {
+        const c = fsState.cards[fsState.idx];
+        if (c && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(c.q)); }
+      });
+      document.getElementById('fs-back-speak').addEventListener('click', () => {
+        const c = fsState.cards[fsState.idx];
+        if (c && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(c.a)); }
+      });
+      document.getElementById('fs-srs-gotit').addEventListener('click', () => {
+        const c = fsState.cards[fsState.idx];
+        if (c) {
+          const cur = c.interval || 1;
+          c.interval = cur === 1 ? 3 : cur === 3 ? 7 : 14;
+          c.nextDue = Date.now() + c.interval * 86400000;
+          if (fsState.kind === 'fc' && typeof saveFcDecks === 'function') saveFcDecks();
+          if (typeof awardXP === 'function') awardXP(10, 'srs');
+          if (typeof showToast === 'function') showToast(`Next review in ${c.interval}d (+10 XP)`);
+        }
+        fsState.idx = (fsState.idx + 1) % fsState.cards.length;
+        renderFsCard();
+      });
+      document.getElementById('fs-srs-reset').addEventListener('click', () => {
+        const c = fsState.cards[fsState.idx];
+        if (c) {
+          c.interval = 1; c.nextDue = Date.now() + 86400000;
+          if (fsState.kind === 'fc' && typeof saveFcDecks === 'function') saveFcDecks();
+        }
+        fsState.idx = (fsState.idx + 1) % fsState.cards.length;
+        renderFsCard();
+      });
+      const fcFsBtn = document.getElementById('fc-fullscreen-btn');
+      if (fcFsBtn) {
+        fcFsBtn.addEventListener('click', () => {
+          const deck = (typeof fcDecks !== 'undefined') ? fcDecks.find(d => d.id === fcActiveDeckId) : null;
+          if (deck) openFullscreenCards(deck.cards, `${deck.chap} · ${deck.topic}`, `${deck.subj} · ${deck.purposeLabel}`, deck.id, 'fc');
+        });
+      }
+      document.addEventListener('keydown', e => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') modal.classList.add('hidden');
+        else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); card3d.classList.toggle('is-flipped'); }
+        else if (e.key === 'ArrowRight') { fsState.idx = (fsState.idx + 1) % fsState.cards.length; renderFsCard(); }
+        else if (e.key === 'ArrowLeft') { fsState.idx = (fsState.idx - 1 + fsState.cards.length) % fsState.cards.length; renderFsCard(); }
+      });
+    })();
+  </script>
+  <script>
+    (function() {
+      // --- PDF UPLOAD HELPER FOR ALL 4 GENERATORS ---
+      function bindPdfAttach(inputId, btnId, badgeId, globalKey) {
+        const inp = document.getElementById(inputId);
+        const btn = document.getElementById(btnId);
+        const badge = badgeId ? document.getElementById(badgeId) : null;
+        if (!inp || !btn) return;
+        btn.addEventListener('click', () => {
+          if (window[globalKey]) {
+            window[globalKey] = null;
+            btn.textContent = btn.dataset.origLabel || '📄 Attach Notes PDF';
+            if (badge) { badge.classList.add('hidden'); badge.textContent = ''; }
+            showToast('Removed attached PDF');
+          } else {
+            btn.dataset.origLabel = btn.textContent;
+            inp.click();
+          }
+        });
+        inp.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          if (f.size > 15 * 1024 * 1024) { showToast('Please pick a PDF under 15 MB for Gemini.'); e.target.value = ''; return; }
+          const r = new FileReader();
+          r.onload = () => {
+            const b64 = String(r.result || '').split(',')[1] || '';
+            window[globalKey] = { mimeType: 'application/pdf', data: b64, name: f.name };
+            btn.textContent = '✕ Clear PDF';
+            if (badge) { badge.textContent = '📄 ' + f.name; badge.classList.remove('hidden'); }
+            showToast('PDF attached: ' + f.name);
+          };
+          r.readAsDataURL(f);
+          e.target.value = '';
+        });
+      }
+      bindPdfAttach('fc-pdf-input', 'fc-pdf-btn', 'fc-pdf-badge', '_fcPdfPart');
+      bindPdfAttach('bw-pdf-input', 'bw-pdf-btn', null, '_bwPdfPart');
+      bindPdfAttach('pt-pdf-input', 'pt-pdf-btn', 'pt-pdf-badge', '_ptPdfPart');
+      bindPdfAttach('rc-pdf-input', 'rc-pdf-btn', null, '_rcPdfPart');
+
+      // --- AI UNLIMITED QUICK RECALL ---
+      const RC_AI_KEY = 'meprep11_ai_recall_v1';
+      let rcAiSets = (() => { try { return JSON.parse(localStorage.getItem(RC_AI_KEY) || '[]'); } catch (e) { return []; } })();
+      function saveRcAiSets() { try { localStorage.setItem(RC_AI_KEY, JSON.stringify(rcAiSets)); } catch (e) {} }
+
+      const rcSubj = document.getElementById('rc-ai-subj');
+      const rcChap = document.getElementById('rc-ai-chap');
+      function populateRcChaps() {
+        if (!rcSubj || !rcChap || typeof ALL_CHAPTERS_BY_SUBJECT === 'undefined') return;
+        rcChap.innerHTML = (ALL_CHAPTERS_BY_SUBJECT[rcSubj.value] || []).map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+      if (rcSubj) { rcSubj.addEventListener('change', populateRcChaps); populateRcChaps(); }
+
+      function renderRcAiSaved() {
+        const box = document.getElementById('rc-ai-saved-list');
+        if (!box) return;
+        if (!rcAiSets.length) {
+          box.innerHTML = '<span class="text-[11px] text-slate-400">Generated AI Quick Recall sets will be saved here for 1-click Full-Screen Flip!</span>';
+          return;
+        }
+        box.innerHTML = rcAiSets.map(s => `
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-purple-200 text-xs shadow-2xs">
+            <button type="button" data-rc-open="${s.id}" class="font-bold text-purple-950 hover:underline">⛶ ${s.chap} · ${s.topic} (${s.cards.length})</button>
+            <button type="button" data-rc-del="${s.id}" class="text-slate-400 hover:text-rose-600 font-bold">×</button>
+          </div>
+        `).join('');
+      }
+      const rcSavedList = document.getElementById('rc-ai-saved-list');
+      if (rcSavedList) {
+        rcSavedList.addEventListener('click', e => {
+          const oid = e.target.getAttribute('data-rc-open');
+          if (oid) {
+            const s = rcAiSets.find(x => x.id === oid);
+            if (s && typeof window.openFullscreenCards === 'function') window.openFullscreenCards(s.cards, `${s.chap} · ${s.topic}`, `${s.subj} · AI Quick Recall`, s.id, 'rc');
+            return;
+          }
+          const did = e.target.getAttribute('data-rc-del');
+          if (did) { rcAiSets = rcAiSets.filter(x => x.id !== did); saveRcAiSets(); renderRcAiSaved(); }
+        });
+      }
+      const rcGenBtn = document.getElementById('rc-ai-gen-btn');
+      if (rcGenBtn) {
+        rcGenBtn.addEventListener('click', async () => {
+          const subj = rcSubj.value;
+          const chap = rcChap.value;
+          const topic = document.getElementById('rc-ai-topic').value.trim() || 'High-Yield NCERT Recall';
+          const cnt = Math.max(1, Math.min(50, Number(document.getElementById('rc-ai-count').value) || 10));
+          rcGenBtn.disabled = true; rcGenBtn.textContent = '✨...';
+          try {
+            const prompt = `Generate exactly ${cnt} ultra-crisp NEET Class 11 Quick-Recall Q&A cards for Subject="${subj}", Chapter="${chap}", Topic="${topic}".${window._rcPdfPart ? ' Base them directly on the attached Notes PDF.' : ''} Return ONLY a strict JSON array: [{"q":"Short recall prompt/question","a":"Crisp exact NCERT/formula answer"}].`;
+            const raw = await callGeminiAPI(prompt, undefined, false, window._rcPdfPart || null);
+            const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+            const arr = JSON.parse(cleaned);
+            if (!Array.isArray(arr) || !arr.length) throw new Error('Invalid JSON');
+            const setObj = { id: 'rc_ai_' + Date.now(), subj, chap, topic, cards: arr.map(c => ({ q: c.q || '', a: c.a || '' })) };
+            rcAiSets.unshift(setObj);
+            saveRcAiSets();
+            renderRcAiSaved();
+            if (typeof window.openFullscreenCards === 'function') window.openFullscreenCards(setObj.cards, `${chap} · ${topic}`, `${subj} · AI Quick Recall`, setObj.id, 'rc');
+            showToast(`Saved ${setObj.cards.length} Quick Recall cards!`);
+          } catch (err) {
+            if (err.message !== 'NO_KEY') showToast('Quick Recall AI error: ' + err.message);
+          } finally {
+            rcGenBtn.disabled = false; rcGenBtn.textContent = '✨ Go';
+          }
+        });
+      }
+      renderRcAiSaved();
+
+      // --- STUDY MATERIAL VAULT (INDEXEDDB PDF STORAGE) ---
+      const DB_NAME = 'MEPrep11VaultDB';
+      const STORE_NAME = 'pdfs';
+      function openVaultDB() {
+        return new Promise((res, rej) => {
+          if (!window.indexedDB) { rej(new Error('IndexedDB unsupported')); return; }
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          };
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+      }
+      async function vaultGetAll() {
+        const db = await openVaultDB();
+        return new Promise((res, rej) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const r = tx.objectStore(STORE_NAME).getAll();
+          r.onsuccess = () => res(r.result || []);
+          r.onerror = () => rej(r.error);
+        });
+      }
+      async function vaultPut(item) {
+        const db = await openVaultDB();
+        return new Promise((res, rej) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(item);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      }
+      async function vaultDel(id) {
+        const db = await openVaultDB();
+        return new Promise((res, rej) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      }
+
+      const vSubj = document.getElementById('vault-subj');
+      const vChap = document.getElementById('vault-chap');
+      function populateVaultChaps() {
+        if (!vSubj || !vChap || typeof ALL_CHAPTERS_BY_SUBJECT === 'undefined') return;
+        vChap.innerHTML = (ALL_CHAPTERS_BY_SUBJECT[vSubj.value] || []).map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+      if (vSubj) { vSubj.addEventListener('change', populateVaultChaps); populateVaultChaps(); }
+
+      let _vaultItemsCache = [];
+      async function renderVault() {
+        const listEl = document.getElementById('vault-list');
+        const badgeEl = document.getElementById('vault-count-badge');
+        if (!listEl) return;
+        try { _vaultItemsCache = await vaultGetAll(); } catch (e) { _vaultItemsCache = []; }
+        if (badgeEl) badgeEl.textContent = `${_vaultItemsCache.length} File${_vaultItemsCache.length === 1 ? '' : 's'}`;
+        const fSubj = document.getElementById('vault-filter-subj').value;
+        const q = (document.getElementById('vault-search').value || '').toLowerCase();
+        const filtered = _vaultItemsCache.filter(it =>
+          (fSubj === 'all' || it.subj === fSubj) &&
+          (!q || (it.name || '').toLowerCase().includes(q) || (it.chap || '').toLowerCase().includes(q))
+        ).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="col-span-full text-xs text-slate-400 text-center py-8">No study materials uploaded yet — pick Subject &amp; Chapter above and upload your first PDF!</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map(it => {
+          const st = (typeof SUBJECT_STYLES !== 'undefined' && SUBJECT_STYLES[it.subj]) || { badge: 'bg-slate-100 text-slate-900', cardBorder: 'border-slate-200', cardBg: 'bg-slate-50/70' };
+          return `<div class="p-3.5 rounded-xl border ${st.cardBorder} ${st.cardBg} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st.badge}">${it.subj} · ${it.chap}</span>
+              <div class="text-sm font-bold text-slate-900 truncate mt-1">${it.name}</div>
+              <div class="text-[11px] text-slate-500">${it.sizeKb ? it.sizeKb + ' KB' : 'PDF'} · Added ${new Date(it.createdAt || Date.now()).toLocaleDateString()}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-vault-open="${it.id}" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-700">📄 Open</button>
+              <button type="button" data-vault-del="${it.id}" class="px-2 py-1.5 text-xs font-bold rounded-lg text-rose-600 hover:bg-rose-50">×</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      document.getElementById('vault-upload-btn').addEventListener('click', () => document.getElementById('vault-file-input').click());
+      document.getElementById('vault-file-input').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const name = document.getElementById('vault-name').value.trim() || f.name.replace(/\.[^.]+$/, '');
+        const subj = vSubj.value;
+        const chap = vChap.value;
+        const r = new FileReader();
+        r.onload = async () => {
+          await vaultPut({ id: 'v_' + Date.now(), subj, chap, name, blobDataUrl: r.result, sizeKb: Math.round(f.size / 1024), createdAt: Date.now() });
+          document.getElementById('vault-name').value = '';
+          renderVault();
+          showToast(`Saved "${name}" under ${subj} → ${chap}!`);
+        };
+        r.readAsDataURL(f);
+        e.target.value = '';
+      });
+      document.getElementById('vault-filter-subj').addEventListener('change', renderVault);
+      document.getElementById('vault-search').addEventListener('input', renderVault);
+      document.getElementById('vault-list').addEventListener('click', async e => {
+        const oid = e.target.getAttribute('data-vault-open');
+        if (oid) {
+          const item = _vaultItemsCache.find(x => x.id === oid);
+          if (item && item.blobDataUrl) {
+            const modal = document.getElementById('pdf-viewer-modal');
+            document.getElementById('pdf-viewer-title').textContent = `${item.name} (${item.subj} · ${item.chap})`;
+            document.getElementById('pdf-viewer-frame').src = item.blobDataUrl;
+            document.getElementById('pdf-viewer-ext').href = item.blobDataUrl;
+            modal.classList.remove('hidden');
+          }
+          return;
+        }
+        const did = e.target.getAttribute('data-vault-del');
+        if (did) { await vaultDel(did); renderVault(); showToast('Removed from Vault'); }
+      });
+      document.getElementById('vault-ai-org-btn').addEventListener('click', async () => {
+        if (!_vaultItemsCache.length) { showToast('Upload at least 1 PDF to your Vault first!'); return; }
+        const btn = document.getElementById('vault-ai-org-btn');
+        const box = document.getElementById('vault-ai-box');
+        btn.disabled = true; btn.textContent = '✨ Planning...';
+        try {
+          const listTxt = _vaultItemsCache.map(x => `${x.subj} (${x.chap}): ${x.name}`).join(', ');
+          const ans = await callGeminiAPI(`You are a NEET Class 11 tutor. Based on these uploaded study materials: ${listTxt}, give a crisp 4-bullet study order to maximize retention this week.`);
+          box.textContent = ans; box.classList.remove('hidden');
+        } catch (err) {
+          if (err.message !== 'NO_KEY') showToast(err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = '✨ AI Study Plan from Vault';
+        }
+      });
+      renderVault();
+    })();
+  </script>
+  <script>
+    (function() {
+      // --- 1. UNIFIED DAILY SCHEDULE (POWERED BY CUSTOM SCHEDULE + EDITABLE SLOTS + ACTUAL FROM->TO TIME) ---
+      const SLOT_KEY = 'meprep11_unified_slots_v1';
+      let slotStore = (() => { try { return JSON.parse(localStorage.getItem(SLOT_KEY) || '{}'); } catch (e) { return {}; } })();
+      function saveSlotStore() { try { localStorage.setItem(SLOT_KEY, JSON.stringify(slotStore)); } catch (e) {} }
+
+      function calcDurationMin(fromStr, toStr) {
+        if (!fromStr || !toStr || !fromStr.includes(':') || !toStr.includes(':')) return 0;
+        const [fh, fm] = fromStr.split(':').map(Number);
+        const [th, tm] = toStr.split(':').map(Number);
+        let diff = (th * 60 + tm) - (fh * 60 + fm);
+        if (diff < 0) diff += 24 * 60;
+        return diff;
+      }
+
+      function getDefaultSlotsForDay(day) {
+        const hrs = day.hrs || (day.isOff ? 8.5 : 5.0);
+        const startTimes = ['06:00', '16:30', '19:30', '21:30'];
+        const tasks = day.tasks || [];
+        if (!tasks.length) {
+          return [{ id: day.id + '_s0', subj: 'Physics', topic: day.title || 'Revision & PYQs', planTime: '17:00 - 19:00', actFrom: '', actTo: '', done: false }];
+        }
+        return tasks.map((t, i) => {
+          const st = startTimes[i % startTimes.length];
+          const [sh, sm] = st.split(':').map(Number);
+          const durM = Math.round((t.hrs || (hrs / tasks.length)) * 60);
+          const eh = Math.floor((sh * 60 + sm + durM) / 60) % 24;
+          const em = (sh * 60 + sm + durM) % 60;
+          const et = `${String(eh).padStart(2, '0')}:${String(em).padStart(2, '0')}`;
+          return {
+            id: t.id || `${day.id}_s${i}`,
+            subj: t.subj || 'Physics',
+            topic: t.topic || t.label || 'Study Block',
+            planTime: `${st} - ${et}`,
+            actFrom: '',
+            actTo: '',
+            done: !!(typeof state !== 'undefined' && state.checked && state.checked[t.id])
+          };
+        });
+      }
+
+      function ensureDaySlots(day) {
+        if (!slotStore[day.id]) {
+          slotStore[day.id] = getDefaultSlotsForDay(day);
+          saveSlotStore();
+        }
+        return slotStore[day.id];
+      }
+
+      window.renderUnifiedDailySchedule = function() {
+        const cont = document.getElementById('cs-days-container') || document.getElementById('days-container');
+        if (!cont || typeof CYCLES === 'undefined' || typeof buildCustomCycleDays !== 'function') return;
+        const cid = (typeof state !== 'undefined' && state.activeCycleId) ? state.activeCycleId : 'te03';
+        const cycle = CYCLES.find(c => c.id === cid) || CYCLES[0];
+        if (!cycle) return;
+        const days = buildCustomCycleDays(cycle);
+        const filter = (typeof state !== 'undefined' && state.dayFilter) ? state.dayFilter : 'all';
+        const filtered = days.filter(d => {
+          const slots = ensureDaySlots(d);
+          if (filter === 'theory') return d.isTheory;
+          if (filter === 'practice') return !d.isTheory;
+          if (filter === 'pending') return slots.some(s => !s.done);
+          return true;
+        });
+
+        if (!filtered.length) {
+          cont.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">No days match this filter.</div>';
+          return;
+        }
+
+        cont.innerHTML = filtered.map(d => {
+          const slots = ensureDaySlots(d);
+          const doneCnt = slots.filter(s => s.done).length;
+          const actualMins = slots.reduce((sum, s) => sum + calcDurationMin(s.actFrom, s.actTo), 0);
+          return `<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${d.isOff ? 'bg-amber-100 text-amber-950' : 'bg-slate-100 text-slate-800'}">${d.date} · ${d.day}</span>
+                <span class="text-xs font-bold text-slate-900">${d.isOff ? 'Holiday / Off-Day' : 'School Day'} · ${doneCnt}/${slots.length} Done</span>
+                ${actualMins > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-950">⏱ Logged ${(actualMins/60).toFixed(1)}h</span>` : ''}
+              </div>
+              <button type="button" data-slot-add="${d.id}" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-700">+ Add Slot</button>
+            </div>
+            <div class="space-y-2">
+              ${slots.map((s, idx) => {
+                const st = (typeof SUBJECT_STYLES !== 'undefined' && SUBJECT_STYLES[s.subj]) || { badge: 'bg-slate-100 text-slate-900', cardBorder: 'border-slate-200', cardBg: 'bg-slate-50/70' };
+                const mins = calcDurationMin(s.actFrom, s.actTo);
+                return `<div class="p-2.5 rounded-xl border ${s.done ? 'border-emerald-300 bg-emerald-50/40' : st.cardBorder + ' ' + st.cardBg} space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                      <input type="checkbox" data-slot-done="${d.id}" data-slot-idx="${idx}" ${s.done ? 'checked' : ''} class="rounded" />
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st.badge} shrink-0">${s.subj}</span>
+                      <span class="text-xs font-bold text-slate-900 ${s.done ? 'line-through opacity-60' : ''}">${s.topic}</span>
+                    </label>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <input type="text" value="${s.planTime || ''}" data-slot-plantime="${d.id}" data-slot-idx="${idx}" title="Editable planned time" class="w-28 px-2 py-1 text-[11px] font-mono rounded-lg border border-slate-300 bg-white text-center" />
+                      <button type="button" data-slot-del="${d.id}" data-slot-idx="${idx}" title="Remove slot" class="px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg">×</button>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 pl-6">
+                    <span class="font-semibold">Actual Studied:</span>
+                    <label class="inline-flex items-center gap-1">From <input type="time" value="${s.actFrom || ''}" data-slot-from="${d.id}" data-slot-idx="${idx}" class="px-1.5 py-0.5 rounded border border-slate-300 bg-white font-mono text-[11px]" /></label>
+                    <label class="inline-flex items-center gap-1">To <input type="time" value="${s.actTo || ''}" data-slot-to="${d.id}" data-slot-idx="${idx}" class="px-1.5 py-0.5 rounded border border-slate-300 bg-white font-mono text-[11px]" /></label>
+                    ${mins > 0 ? `<span class="font-bold text-emerald-700">(${mins} min)</span>` : ''}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }).join('');
+        renderStudyROI();
+      };
+
+      // Override renderDays so all cycle/filter clicks render the unified schedule
+      if (typeof renderDays === 'function') {
+        window._origRenderDays = renderDays;
+        renderDays = window.renderUnifiedDailySchedule;
+      }
+
+      const daysCont = document.getElementById('days-container');
+      if (daysCont) {
+        daysCont.addEventListener('click', e => {
+          const addDay = e.target.getAttribute('data-slot-add');
+          if (addDay) {
+            window._asmTargetDay = addDay;
+            document.getElementById('asm-topic').value = '';
+            document.getElementById('add-slot-modal').classList.remove('hidden');
+            document.getElementById('asm-topic').focus();
+            return;
+          }
+          const delDay = e.target.getAttribute('data-slot-del');
+          if (delDay) {
+            const idx = Number(e.target.getAttribute('data-slot-idx'));
+            if (slotStore[delDay]) {
+              slotStore[delDay].splice(idx, 1);
+              saveSlotStore();
+              document.getElementById('asm-close').addEventListener('click', () => document.getElementById('add-slot-modal').classList.add('hidden'));
+      document.getElementById('asm-cancel').addEventListener('click', () => document.getElementById('add-slot-modal').classList.add('hidden'));
+      document.getElementById('asm-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const dId = window._asmTargetDay;
+        if (!dId) return;
+        const subj = document.getElementById('asm-subj').value;
+        const topic = document.getElementById('asm-topic').value.trim();
+        const pTime = document.getElementById('asm-time').value.trim() || '20:00 - 21:30';
+        if (!topic) return;
+        slotStore[dId] = slotStore[dId] || [];
+        slotStore[dId].push({ id: dId + '_c_' + Date.now(), subj, topic, planTime: pTime, actFrom: '', actTo: '', done: false });
+        saveSlotStore();
+        document.getElementById('add-slot-modal').classList.add('hidden');
+        renderUnifiedDailySchedule();
+      });
+      renderUnifiedDailySchedule();
+            }
+          }
+        });
+        daysCont.addEventListener('change', e => {
+          const idx = Number(e.target.getAttribute('data-slot-idx'));
+          const dDone = e.target.getAttribute('data-slot-done');
+          if (dDone && slotStore[dDone] && slotStore[dDone][idx]) {
+            slotStore[dDone][idx].done = e.target.checked;
+            saveSlotStore(); renderUnifiedDailySchedule(); return;
+          }
+          const dPlan = e.target.getAttribute('data-slot-plantime');
+          if (dPlan && slotStore[dPlan] && slotStore[dPlan][idx]) {
+            slotStore[dPlan][idx].planTime = e.target.value;
+            saveSlotStore(); return;
+          }
+          const dFrom = e.target.getAttribute('data-slot-from');
+          if (dFrom && slotStore[dFrom] && slotStore[dFrom][idx]) {
+            slotStore[dFrom][idx].actFrom = e.target.value;
+            saveSlotStore(); renderUnifiedDailySchedule(); return;
+          }
+          const dTo = e.target.getAttribute('data-slot-to');
+          if (dTo && slotStore[dTo] && slotStore[dTo][idx]) {
+            slotStore[dTo][idx].actTo = e.target.value;
+            saveSlotStore(); renderUnifiedDailySchedule(); return;
+          }
+        });
+      }
+
+      // --- 2. STUDY TIME VS TEST RESULTS (STUDY-ROI) ---
+      function getStudyHoursBySubj() {
+        const hrs = { Physics: 0, Chemistry: 0, Botany: 0, Zoology: 0 };
+        Object.values(slotStore).forEach(arr => {
+          (arr || []).forEach(s => {
+            const m = calcDurationMin(s.actFrom, s.actTo);
+            if (m > 0 && hrs[s.subj] !== undefined) hrs[s.subj] += m / 60;
+          });
+        });
+        return hrs;
+      }
+
+      function renderStudyROI() {
+        const grid = document.getElementById('study-roi-grid');
+        if (!grid) return;
+        const hrs = getStudyHoursBySubj();
+        const modLogs = (typeof moduleLogs !== 'undefined') ? moduleLogs : [];
+        const pLogs = (typeof pyqTestHistory !== 'undefined') ? pyqTestHistory : [];
+        grid.innerHTML = ['Zoology', 'Botany', 'Chemistry', 'Physics'].map(subj => {
+          const h = hrs[subj].toFixed(1);
+          const mList = modLogs.filter(x => x.subj === subj);
+          const att = mList.reduce((s, x) => s + (x.attempted || 0), 0);
+          const cor = mList.reduce((s, x) => s + (x.correct || 0), 0);
+          const pyqSubj = pLogs.filter(x => (x.subjFilter || '').includes(subj));
+          const acc = att > 0 ? Math.round((cor / att) * 100) : (pyqSubj.length ? Math.round(pyqSubj.reduce((s, x) => s + (x.acc || 0), 0) / pyqSubj.length) : null);
+          const verdict = acc === null ? 'Log a test/module to compare' : (Number(h) >= 3 && acc < 65 ? '⚠️ High time, low acc — switch to PYQ drills' : (acc >= 80 ? '✅ Time paid off!' : '📈 Keep building'));
+          return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">
+            <div class="font-bold text-slate-900">${subj}</div>
+            <div class="text-slate-600">Actual Studied: <strong class="font-mono text-slate-900">${h}h</strong></div>
+            <div class="text-slate-600">Accuracy: <strong class="font-mono ${acc !== null && acc < 65 ? 'text-rose-700' : 'text-emerald-700'}">${acc !== null ? acc + '%' : '—'}</strong></div>
+            <div class="text-[11px] font-semibold text-purple-900 pt-1">${verdict}</div>
+          </div>`;
+        }).join('');
+      }
+
+      const roiBtn = document.getElementById('btn-roi-ai-diag');
+      if (roiBtn) {
+        roiBtn.addEventListener('click', async () => {
+          const box = document.getElementById('study-roi-ai-box');
+          roiBtn.disabled = true; roiBtn.textContent = '✨ Analyzing...';
+          try {
+            const hrs = getStudyHoursBySubj();
+            const lat = (typeof autopsyLogs !== 'undefined' && autopsyLogs.length) ? autopsyLogs[autopsyLogs.length - 1] : null;
+            const summary = `Actual logged hours (Z/B/C/P): ${hrs.Zoology.toFixed(1)}h / ${hrs.Botany.toFixed(1)}h / ${hrs.Chemistry.toFixed(1)}h / ${hrs.Physics.toFixed(1)}h. Latest test: ${lat ? `${lat.name} Net ${lat.net}/${lat.gross}, Acc ${lat.accPct.toFixed(1)}%` : 'none logged'}.`;
+            const ans = await callGeminiAPI(`You are a NEET performance analyst. Compare the student's actual study hours per subject against their test accuracy, and tell them in 3 crisp bullets where extra hours worked out vs where study method must change: ${summary}`);
+            box.textContent = ans; box.classList.remove('hidden');
+          } catch (err) {
+            if (err.message !== 'NO_KEY') showToast(err.message);
+          } finally {
+            roiBtn.disabled = false; roiBtn.textContent = '✨ AI Study-ROI Diagnosis';
+          }
+        });
+      }
+
+      // --- 3. AI CONTROLS ON EVERY REMAINING PAGE ---
+      function wireAiPageBtn(btnId, boxId, origLabel, promptBuilder) {
+        const btn = document.getElementById(btnId);
+        const box = document.getElementById(boxId);
+        if (!btn || !box) return;
+        btn.addEventListener('click', async () => {
+          btn.disabled = true; btn.textContent = '✨ Thinking...';
+          try {
+            const ans = await callGeminiAPI(promptBuilder());
+            box.textContent = ans;
+            box.classList.remove('hidden');
+          } catch (err) {
+            if (err.message !== 'NO_KEY') showToast(err.message);
+          } finally {
+            btn.disabled = false; btn.textContent = origLabel;
+          }
+        });
+      }
+
+      wireAiPageBtn('btn-home-ai-focus', 'home-ai-focus-box', '✨ AI Daily Focus', () => {
+        const weak = Object.entries((typeof state !== 'undefined' && state.chapters) ? state.chapters : {}).filter(([, v]) => Number(v) < 50).map(([k]) => k).slice(0, 5).join(', ') || 'None <50%';
+        const mkCnt = (typeof mistakes !== 'undefined') ? mistakes.filter(m => !m.fixed).length : 0;
+        return `Give ${typeof getUserNickname === 'function' ? getUserNickname() : 'Eshan'} a crisp 3-bullet Daily Focus Plan for Class 11 NEET today (under 100 words). Weak chapters: ${weak}. Unfixed mistakes: ${mkCnt}.`;
+      });
+      wireAiPageBtn('btn-sched-ai-rebalance', 'sched-ai-box', '✨ AI Rebalance Backlog', () => {
+        const pend = (typeof getPendingItems === 'function') ? getPendingItems().slice(0, 8).map(x => `${x.subj}: ${x.topic}`).join(', ') : 'None';
+        return `Help rebalance this Class 11 NEET study backlog into 3 quick 45-min recovery slots without burning out: ${pend || 'All caught up! Suggest a high-yield revision loop.'}`;
+      });
+      wireAiPageBtn('btn-conf-ai-triage', 'conf-ai-box', '✨ AI Weak-Chapter Triage', () => {
+        const weak = Object.entries((typeof state !== 'undefined' && state.chapters) ? state.chapters : {}).filter(([, v]) => Number(v) < 60).map(([k, v]) => `${k} (${v}%)`).slice(0, 10).join(', ') || 'All chapters >=60%';
+        return `Rank these Class 11 NEET chapters by exam weightage and give a 3-step triage plan (under 120 words): ${weak}`;
+      });
+      wireAiPageBtn('btn-mod-ai-coach', 'mod-ai-box', '✨ AI Speed & Accuracy Coach', () => {
+        const logs = (typeof moduleLogs !== 'undefined') ? moduleLogs.slice(-6).map(x => `${x.subj} (${x.chapter}): ${x.correct}/${x.attempted} in ${x.time}m`).join(' | ') : 'No logs yet';
+        return `Analyze these NEET Class 11 module practice logs and give 3 crisp speed/accuracy fixes (under 100 words): ${logs}`;
+      });
+      wireAiPageBtn('btn-cal-ai-sprint', 'cal-ai-box', '✨ AI Countdown Sprint', () => {
+        return `Create a crisp 5-day pre-test countdown sprint routine for a Class 11 NEET student preparing for TE-03 / AIATS tests (under 110 words).`;
+      });
+      wireAiPageBtn('btn-pyq-ai-predict', 'pyq-ai-box', '✨ AI High-Yield Predictor', () => {
+        return `List the top 6 highest-yield Class 11 NEET chapters across Physics, Chemistry, Botany, and Zoology based on the last 15 years of NEET/AIPMT trends, with 1 trap per chapter (under 130 words).`;
+      });
+
+      renderUnifiedDailySchedule();
+      renderStudyROI();
+    })();
+  </script>
+  <!-- ADD SCHEDULE SLOT MODAL -->
+  <div id="add-slot-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">Add Study Slot</h3>
+        <button id="asm-close" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">×</button>
+      </div>
+      <form id="asm-form" class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Subject</label>
+          <select id="asm-subj" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Botany">Botany</option>
+            <option value="Zoology">Zoology</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Topic / Task</label>
+          <input id="asm-topic" type="text" placeholder="e.g. Rotational Motion PYQs..." required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Planned Time</label>
+          <input id="asm-time" type="text" value="20:00 - 21:30" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="asm-cancel" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Add Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const thBtn = document.getElementById('vh-theater-btn');
+      const pCol = document.getElementById('vh-player-col');
+      const lCol = document.getElementById('vh-list-col');
+      let theaterOn = false;
+      if (thBtn && pCol && lCol) {
+        thBtn.addEventListener('click', () => {
+          theaterOn = !theaterOn;
+          if (theaterOn) {
+            lCol.classList.add('hidden');
+            pCol.classList.remove('lg:col-span-7');
+            pCol.classList.add('lg:col-span-12');
+            thBtn.textContent = '✕ Exit Theater';
+            thBtn.classList.add('bg-yellow-300', 'text-yellow-950');
+            thBtn.classList.remove('bg-slate-900', 'text-white');
+          } else {
+            lCol.classList.remove('hidden');
+            pCol.classList.remove('lg:col-span-12');
+            pCol.classList.add('lg:col-span-7');
+            thBtn.textContent = '⛶ Theater Mode';
+            thBtn.classList.remove('bg-yellow-300', 'text-yellow-950');
+            thBtn.classList.add('bg-slate-900', 'text-white');
+          }
+        });
+      }
+      const csNavBtn = document.querySelector('[data-page="customsched"]');
+      if (csNavBtn) {
+        csNavBtn.addEventListener('click', () => {
+          if (typeof window.renderUnifiedDailySchedule === 'function') window.renderUnifiedDailySchedule();
+        });
+      }
+      if (typeof window.renderUnifiedDailySchedule === 'function') window.renderUnifiedDailySchedule();
     })();
   </script>
 </body>

@@ -7159,46 +7159,77 @@
       const now = new Date();
       const todayIso = fmtDateStr(now);
       let foundDay = null, foundCycle = null;
+      let useCustom = false; try { useCustom = typeof buildCustomCycleDays === 'function' && typeof customSchedState !== 'undefined'; } catch (e) { useCustom = false; }
       CYCLES.forEach(c => {
-        CYCLE_DAYS[c.id].forEach(d => {
+        const list = useCustom ? buildCustomCycleDays(c) : CYCLE_DAYS[c.id];
+        list.forEach(d => {
           if (d.id === todayIso) { foundDay = d; foundCycle = c; }
         });
       });
       if (!foundDay) {
         foundCycle = CYCLES[0];
-        foundDay = CYCLE_DAYS[foundCycle.id][0];
+        const list = useCustom ? buildCustomCycleDays(foundCycle) : CYCLE_DAYS[foundCycle.id];
+        foundDay = list[0];
       }
-      const doneH = foundDay.tasks.reduce((sum, t) => sum + (state.checked[t.id] ? t.hrs : 0), 0);
-      const totH = foundDay.tasks.reduce((sum, t) => sum + t.hrs, 0);
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem('meprep11_unified_slots_v1') || '{}'); } catch (e) {}
+      const slots = (store[foundDay.id] && store[foundDay.id].length)
+        ? store[foundDay.id]
+        : (foundDay.tasks || []).map((t, i) => ({
+            id: t.id || `${foundDay.id}_s${i}`,
+            subj: t.subj || t.subjKey || 'Physics',
+            topic: t.topic || t.label || 'Study Block',
+            planTime: t.hrs ? `${t.hrs}h` : 'Planned',
+            done: !!(state.checked && state.checked[t.id])
+          }));
+      const doneCnt = slots.filter(s => s.done).length;
       el.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-yellow-200">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider bg-yellow-200 text-yellow-950 px-2 py-0.5 rounded-full">Today’s Focus</span>
+              <span class="text-xs font-bold uppercase tracking-wider bg-yellow-200 text-yellow-950 px-2 py-0.5 rounded-full">Today’s Focus (Custom Schedule)</span>
               <span class="text-sm font-bold text-slate-900">${foundDay.date} · ${foundDay.day} (${foundCycle.name})</span>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-mono text-slate-600">${doneH.toFixed(1)} / ${totH.toFixed(1)}h</span>
-            <button type="button" id="btn-jump-schedule" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800">Open Full Schedule</button>
+            <span class="text-xs font-mono text-slate-600">${doneCnt} / ${slots.length} Slots</span>
+            <button type="button" id="btn-jump-schedule" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800">Open Custom Schedule</button>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-          ${foundDay.tasks.map(t => {
-            const st = SUBJECT_STYLES[t.subjKey] || SUBJECT_STYLES.Important;
-            const chk = !!state.checked[t.id];
+          ${slots.map((s, idx) => {
+            const st = SUBJECT_STYLES[s.subj] || SUBJECT_STYLES.Important;
             return `
               <label class="flex items-start gap-2.5 p-2.5 rounded-lg border ${st.cardBorder} ${st.cardBg} cursor-pointer">
-                <input type="checkbox" data-today-task="${t.id}" ${chk ? 'checked' : ''} class="mt-0.5 h-4 w-4 rounded ${st.accent}">
-                <div class="text-xs">
-                  <div class="font-bold text-slate-900">${t.when} · ${t.hrs}h · ${t.subject}</div>
-                  <div class="${chk ? 'line-through text-slate-400' : 'text-slate-700'} mt-0.5">${t.text}</div>
+                <input type="checkbox" data-today-slot-day="${foundDay.id}" data-today-slot-idx="${idx}" ${s.done ? 'checked' : ''} class="mt-0.5 rounded" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="px-2 py-0.5 rounded-full font-bold ${st.badge}">${s.subj}</span>
+                    <span class="font-mono text-slate-500">${s.planTime || ''}</span>
+                  </div>
+                  <div class="mt-1 text-xs font-semibold text-slate-900 ${s.done ? 'line-through opacity-60' : ''}">${s.topic}</div>
                 </div>
               </label>
             `;
           }).join('')}
         </div>
       `;
+      const jmp = document.getElementById('btn-jump-schedule');
+      if (jmp) jmp.addEventListener('click', () => { if (typeof switchPage === 'function') switchPage('customsched'); });
+      el.querySelectorAll('[data-today-slot-day]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const dId = cb.getAttribute('data-today-slot-day');
+          const sIdx = Number(cb.getAttribute('data-today-slot-idx'));
+          let curStore = {};
+          try { curStore = JSON.parse(localStorage.getItem('meprep11_unified_slots_v1') || '{}'); } catch (e) {}
+          if (curStore[dId] && curStore[dId][sIdx]) {
+            curStore[dId][sIdx].done = cb.checked;
+            try { localStorage.setItem('meprep11_unified_slots_v1', JSON.stringify(curStore)); } catch (e) {}
+          }
+          if (typeof window.syncSlotStoreFromExternal === 'function') window.syncSlotStoreFromExternal(dId, sIdx, cb.checked);
+          renderTodayCard();
+        });
+      });
     }
 
     // 2. Weak Chapters & 7-Day Going Cold Alerts
@@ -9201,7 +9232,8 @@ ${d.aiExp.replace(/</g, '&lt;')}</div>` : ''}
         return Object.assign(defaultCustomSched(), JSON.parse(raw));
       } catch (e) { return defaultCustomSched(); }
     })();
-    function saveCustomSched() { try { localStorage.setItem(CS_KEY, JSON.stringify(customSchedState)); } catch (e) {} }
+    window.customSchedState = customSchedState;
+    function saveCustomSched() { window.customSchedState = customSchedState; try { localStorage.setItem(CS_KEY, JSON.stringify(customSchedState)); } catch (e) {} }
 
     function csIsOffDay(iso, dow) {
       if (customSchedState.holidayOverrides[iso] === 'holiday') return true;
@@ -9292,6 +9324,7 @@ ${d.aiExp.replace(/</g, '&lt;')}</div>` : ''}
           delete customSchedState.holidayOverrides[btn.dataset.csDelOv];
           saveCustomSched();
           renderCustomScheduleAll();
+    if (typeof renderTodayCard === "function") renderTodayCard();
           renderCalendar();
         });
       });
@@ -9445,7 +9478,9 @@ ${d.aiExp.replace(/</g, '&lt;')}</div>` : ''}
           </div>
         </div>`;
       }).join('');
+          if (typeof window.renderUnifiedDailySchedule === 'function') window.renderUnifiedDailySchedule();
     }
+
 
     document.getElementById('cs-generate-btn').addEventListener('click', () => {
       ['Physics', 'Chemistry', 'Botany', 'Zoology'].forEach(s => {
@@ -9456,6 +9491,7 @@ ${d.aiExp.replace(/</g, '&lt;')}</div>` : ''}
       customSchedState.offDows = Array.from(document.querySelectorAll('.cs-off-dow:checked')).map(el => Number(el.value));
       customSchedState.necessities = document.getElementById('cs-necessities').value.trim();
       saveCustomSched();
+      if (typeof window.rebuildCustomSlots === 'function') window.rebuildCustomSlots();
       renderCustomScheduleAll();
       if (typeof window.renderUnifiedDailySchedule === 'function') window.renderUnifiedDailySchedule();
       renderCalendar();
@@ -11102,8 +11138,8 @@ ${items}`);
         const statsEl = document.getElementById('neg-radar-stats');
         const badgeEl = document.getElementById('neg-radar-badge');
         if (!statsEl || !badgeEl) return;
-        const aLogs = (typeof autopsyLogs !== 'undefined') ? autopsyLogs : [];
-        const pLogs = (typeof pyqTestHistory !== 'undefined') ? pyqTestHistory : [];
+        let aLogs = []; try { aLogs = autopsyLogs || []; } catch (e) { aLogs = []; }
+        let pLogs = []; try { pLogs = pyqTestHistory || []; } catch (e) { pLogs = []; }
         const totalWrong = aLogs.reduce((s, x) => s + (x.wrong || 0), 0) + pLogs.reduce((s, x) => s + (x.wrong || 0), 0);
         const totalCorrect = aLogs.reduce((s, x) => s + (x.correct || 0), 0) + pLogs.reduce((s, x) => s + (x.correct || 0), 0);
         const acc = (totalCorrect + totalWrong) > 0 ? ((totalCorrect / (totalCorrect + totalWrong)) * 100).toFixed(1) : '—';
@@ -12027,14 +12063,27 @@ ${items}`);
         return slotStore[day.id];
       }
 
+      window.syncSlotStoreFromExternal = function(dId, idx, checked) {
+        if (slotStore[dId] && slotStore[dId][idx]) {
+          slotStore[dId][idx].done = checked;
+          renderUnifiedDailySchedule();
+        }
+      };
+      window.rebuildCustomSlots = function() {
+        slotStore = {};
+        saveSlotStore();
+        if (typeof renderTodayCard === 'function') renderTodayCard();
+      };
       window.renderUnifiedDailySchedule = function() {
         const cont = document.getElementById('cs-days-container') || document.getElementById('days-container');
         if (!cont || typeof CYCLES === 'undefined' || typeof buildCustomCycleDays !== 'function') return;
-        const cid = (typeof state !== 'undefined' && state.activeCycleId) ? state.activeCycleId : 'te03';
+        let _cs = null; try { _cs = window.customSchedState || customSchedState; } catch (e) {}
+        const cid = (_cs && _cs.activeCycleId) ? _cs.activeCycleId : 'te03';
         const cycle = CYCLES.find(c => c.id === cid) || CYCLES[0];
         if (!cycle) return;
         const days = buildCustomCycleDays(cycle);
-        const filter = (typeof state !== 'undefined' && state.dayFilter) ? state.dayFilter : 'all';
+        const filter = (_cs && _cs.filter) ? _cs.filter : 'all';
+        if (filter === 'tbd') return;
         const filtered = days.filter(d => {
           const slots = ensureDaySlots(d);
           if (filter === 'theory') return d.isTheory;
@@ -12089,6 +12138,7 @@ ${items}`);
           </div>`;
         }).join('');
         renderStudyROI();
+        if (typeof renderTodayCard === "function") renderTodayCard();
       };
 
       // Override renderDays so all cycle/filter clicks render the unified schedule
